@@ -1,32 +1,13 @@
-# React + TypeScript + Vite
+# 1D100
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+一个多功能跑团工具。
 
-Currently, two official plugins are available:
+# 主要功能
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+- 自定义点数骰子
+- 拖拽式角色分配
+- 上传设定并在游玩途中随时查询
+- 点阵图实现的地图功能，可上传图片或自主绘制地图并在游玩时标记自己的位置
+- 多角色切换，分开对话
+- 车卡工具
+- 可视化角色信息
