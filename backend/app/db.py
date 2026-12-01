@@ -45,6 +45,7 @@ def init_db() -> None:
     try:
         with conn.cursor() as cur:
             cur.execute(
+                #初始化数据库的代码
                 """
                 CREATE TABLE IF NOT EXISTS users (
                     id            BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
