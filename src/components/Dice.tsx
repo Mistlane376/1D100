@@ -1,29 +1,56 @@
 ﻿import { useState } from 'react';
 const Q_Dice = [2, 4, 6, 8, 12, 16, 20, 100];
+type RollRecord = {
+    id: number;
+    sides: number;
+    dice: number[];
+};
 
 export default function Dice() {
-    const [result, setResult] = useState<number | null>(null);
     const [sides, setSides] = useState(100);
-    const [history, setHistory] = useState<number[]>([]);
+    const [history, setHistory] = useState<RollRecord[]>([]);
+    const [count, setCount] = useState(1);
 
     function handleRoll() {
-        const roll = Math.floor(Math.random() * sides) + 1;
-        setResult(roll);
-        setHistory([roll, ...history]);
+        const dice: number[] = [];
+        for (let i = 0; i < count; i++) {
+            const roll = Math.floor(Math.random() * sides) + 1;
+            dice.push(roll);
+        }
+        const record: RollRecord = { id: Date.now(), sides, dice };
+        setHistory([record, ...history]);
     }
 
     return (
         <div>
             {Q_Dice.map((n) => (
                 <button key={n} onClick={() => setSides(n)}>D{n}</button>
-            ))};
-            <button onClick={() => handleRoll()}>点我掷骰</button>
-            <p>{result === null ? "点击掷骰" : `点数为${result}`}</p>
-            <p>已掷 {history.length} 次</p>
+            ))}
+            <label>
+                掷骰次数:
+                <input
+                    type="number"
+                    min={1}
+                    max={20}
+                    value={count}
+                    onChange={(e) => {
+                        const n = Number(e.target.value);
+                        if (Number.isNaN(n)) return;
+                        setCount(Math.min(Math.max(Math.round(n), 1), 20));
+                    }}
+                />
+            </label>
+            <button onClick={handleRoll}>点我掷骰</button>
+            <p>已掷 {history.length} 组</p>
             <ul>
-                {history.map((roll, i) => (
-                    <li key={i}>{roll}</li>
-                ))}
+                {history.map((record) => {
+                    const total = record.dice.reduce((sum, v) => sum + v, 0);
+                    return (
+                        <li key={record.id}>
+                            D{record.sides}:{record.dice.join('+')} = {total}
+                        </li>
+                    );
+                })}
             </ul>
         </div>
     );
