@@ -65,3 +65,9 @@ def login(body: LoginRequest, db=Depends(get_db)):
             "created_at": user["created_at"],
         },
     }
+
+from app.deps import get_current_user
+
+@router.get("/me", response_model=UserOut)
+def me(current_user=Depends(get_current_user)):
+    return current_user
